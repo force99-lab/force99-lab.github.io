@@ -188,10 +188,6 @@ input[type=color]{width:22px;height:19px;padding:0;border:1px solid var(--line);
 .file-warn b{color:#ffd23f;display:block;margin-bottom:5px;font-size:13px}
 .file-warn code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:4px}
 .file-warn a{color:var(--brand);word-break:break-all;display:inline-block;margin-top:6px;text-decoration:underline}
-#tip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;
-  background:var(--panel);border:1px solid var(--line);padding:8px 16px;border-radius:20px;font-size:12px;
-  color:var(--ink-dim);box-shadow:var(--shadow);pointer-events:none;transition:opacity .3s}
-
 /* 导入面板 */
 #importPanel{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:12;width:300px;
   max-height:80%;overflow:auto;padding:16px;border-radius:var(--radius);background:var(--panel);
@@ -387,8 +383,6 @@ textarea{width:100%;height:110px;padding:10px;border-radius:9px;background:rgba(
       <!-- 翻页已在左栏 pagenav；保留以下 id 供事件绑定兼容 -->
       <button id="pdfPrev" class="hide">◀</button><span id="pdfPage" class="hide">1 / 1</span><button id="pdfNext" class="hide">▶</button>
     </div>
-
-    <div id="tip">按住书写 · 滚轮上下浏览所有页面 · Ctrl+滚轮缩放 · 左栏 ≣ 切瀑布/分页 · 点击房间号复制邀请链接</div>
 
     <div id="importPanel" class="hide">
       <h3>导入资料 <button class="x" id="impClose">✕</button></h3>
