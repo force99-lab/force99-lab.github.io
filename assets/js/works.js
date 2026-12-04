@@ -7618,6 +7618,12 @@ const WORKS = [
       desc:"以原题装置图为基础，三页式拆解绳关联速度与碰撞瞬间的冲量方程：动滑轮约束、绳张力冲量传递与碰后速度求解。",
       icon:"📐", cover:"assets/img/puliy-impulse-cover.png", link:"solutions/puliy-impulse-threepage.html", date:"2026-12-04", tag:"动量定理"
     }
+,
+      {
+      type:"solve", title:"2026联盟考试T16 · 辐条转轮电磁感应",
+      desc:"以原题装置图为基础，三页式拆解转动切割电动势、安培力矩与功率、撤力后减速一圈的发热分配，全程高中方法不用积分。",
+      icon:"📐", cover:"assets/img/spoke-wheel-induction-cover.png", link:"solutions/spoke-wheel-induction-threepage.html", date:"2026-12-04", tag:"电磁感应"
+    }
 ];
 
 
