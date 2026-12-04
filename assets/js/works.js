@@ -7612,6 +7612,12 @@ const WORKS = [
       desc:"纯静态托管、无需本机开服务，师生走公共中继实时同板书写、导入讲义课件、双向语音与举手；老师房号固定，链接发给学生点开即进。",
       icon:"🛠", cover:"assets/img/tutorboard-cover.png", link:"works/tutor/", date:"2026-11-28", tag:"教学工具"
     }
+,
+      {
+      type:"solve", title:"2026联盟考试T15 · 滑轮组三物块的碰撞冲量",
+      desc:"以原题装置图为基础，三页式拆解绳关联速度与碰撞瞬间的冲量方程：动滑轮约束、绳张力冲量传递与碰后速度求解。",
+      icon:"📐", cover:"assets/img/puliy-impulse-cover.png", link:"solutions/puliy-impulse-threepage.html", date:"2026-12-04", tag:"动量定理"
+    }
 ];
 
 
