@@ -7624,6 +7624,12 @@ const WORKS = [
       desc:"以原题装置图为基础，三页式拆解转动切割电动势、安培力矩与功率、撤力后减速一圈的发热分配，全程高中方法不用积分。",
       icon:"📐", cover:"assets/img/spoke-wheel-induction-cover.png", link:"solutions/spoke-wheel-induction-threepage.html", date:"2026-12-04", tag:"电磁感应"
     }
+,
+      {
+      type:"solve", title:"2027雅礼中学月考四T15 · 带电滑块的电场往返碰撞",
+      desc:"原题装置图三页式拆解：右行与左行合力不同的分段动能定理、碰撞动能减半递推、回到A的临界条件，以及无限次碰撞的时间极限，全程高中方法不用积分。",
+      icon:"📐", cover:"assets/img/electric-field-bounce-cover.png", link:"solutions/electric-field-bounce-threepage.html", date:"2026-12-07", tag:"电场与碰撞"
+    }
 ];
 
 
