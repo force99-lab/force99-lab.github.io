@@ -7630,6 +7630,12 @@ const WORKS = [
       desc:"原题装置图三页式拆解：右行与左行合力不同的分段动能定理、碰撞动能减半递推、回到A的临界条件，以及无限次碰撞的时间极限，全程高中方法不用积分。",
       icon:"📐", cover:"assets/img/electric-field-bounce-cover.png", link:"solutions/electric-field-bounce-threepage.html", date:"2026-12-07", tag:"电场与碰撞"
     }
+,
+      {
+      type:"solve", title:"倾斜导轨 · 导体棒电磁感应",
+      desc:"昆明一中2027届冲刺卷第15题三页式讲解：从几何 L=2x·tanθ 破题，用图像与动量定理搞定电流恒定与双解。",
+      icon:"🧬", cover:"assets/img/tilted-rail-rod-induction-cover.png", link:"solutions/tilted-rail-rod-induction-threepage.html", date:"2026-12-11", tag:"解题"
+    }
 ];
 
 
