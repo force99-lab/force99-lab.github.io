@@ -7636,6 +7636,12 @@ const WORKS = [
       desc:"昆明一中2027届冲刺卷第15题三页式讲解：从几何 L=2x·tanθ 破题，用图像与动量定理搞定电流恒定与双解。",
       icon:"🧬", cover:"assets/img/tilted-rail-rod-induction-cover.png", link:"solutions/tilted-rail-rod-induction-threepage.html", date:"2026-12-11", tag:"解题"
     }
+,
+      {
+      type:"animation", title:"平抛运动 · 等速率位置形成椭圆",
+      desc:"同一点左右抛出的一簇小球，落地前速率恰为 v 的位置落在同一个椭圆上；拖动滑块看抛物线轨迹长成闭合椭圆，右侧附完整配方证明。",
+      icon:"🔵", cover:"assets/img/pingpao-equal-speed-ellipse-cover.png", link:"animations/pingpao-equal-speed-ellipse.html", date:"2026-12-12", tag:"力学"
+    }
 ];
 
 
