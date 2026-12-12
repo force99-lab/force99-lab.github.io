@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平抛运动 · 等速率椭圆</title>
+<style>
+:root{
+  --bg:#050912; --panel:#0b1426; --panel2:#101c33; --line:#1d3054;
+  --txt:#eef5ff; --muted:#a7badd; --cyan:#24e6da; --gold:#ffc95c;
+  --purple:#a78bfa; --pink:#ff6b9d;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--txt);
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  background:radial-gradient(1200px 700px at 18% -10%,#122a4d 0%,transparent 60%),
+             radial-gradient(900px 600px at 100% 100%,#10233f 0%,transparent 55%),var(--bg);
+  overflow:hidden;
+}
+.app{height:100vh;display:flex;flex-direction:column}
+
+/* 顶栏 */
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:14px;
+  padding:12px 20px 10px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(36,230,218,.07),transparent 60%);
+}
+.logo{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:conic-gradient(from 210deg,#24e6da,#5b8cff,#a78bfa,#ff6b9d,#24e6da);
+  box-shadow:0 0 18px rgba(36,230,218,.35);position:relative;
+}
+.logo:after{content:"";position:absolute;inset:6px;border-radius:6px;background:#08101f}
+.title{font-size:20px;font-weight:800;letter-spacing:.5px}
+.title em{font-style:normal;color:var(--cyan)}
+.sub{font-size:13px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.5}
+
+/* 主体两栏 */
+.layout{
+  flex:1;min-height:0;display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:14px;padding:14px 16px 16px;
+}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;min-height:0;
+  box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.phead{flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.tag{background:rgba(36,230,218,.14);color:var(--cyan);border:1px solid rgba(36,230,218,.4);
+  border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
+.tag.gold{background:rgba(255,201,92,.13);color:var(--gold);border-color:rgba(255,201,92,.4)}
+.hint{color:var(--muted);font-size:12.5px;font-weight:400;margin-left:auto}
+
+/* 左：动画区 */
+.stagebody{position:relative;flex:1;min-height:0}
+#cv{display:block;width:100%;height:100%}
+.legend{position:absolute;left:14px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;
+  font-size:12px;color:var(--muted);background:rgba(5,9,18,.62);
+  border:1px solid var(--line);border-radius:9px;padding:7px 10px;backdrop-filter:blur(4px)}
+.legend i{display:inline-block;width:20px;height:0;border-top:3px solid;margin-right:5px;vertical-align:3px;border-radius:3px}
+.legend .l1{border-color:var(--pink)}
+.legend .l2{border-color:var(--cyan)}
+.legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;
+  box-shadow:0 0 8px #fff;margin-right:5px;vertical-align:-1px;border:2px solid var(--gold)}
+.ctrl{flex:0 0 auto;border-top:1px solid var(--line);padding:10px 14px 12px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:rgba(7,13,25,.75)}
+.ctrl label{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);white-space:nowrap}
+.ctrl input[type=range]{width:168px;accent-color:var(--cyan)}
+.ctrl b{color:var(--gold);font-size:15px;font-variant-numeric:tabular-nums;min-width:38px}
+button,select{font:inherit;color:var(--txt);background:#15233f;border:1px solid #2b4673;
+  border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--cyan)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mini{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.mini b{color:var(--cyan);min-width:0}
+
+/* 右：证明区 */
+.proofbody{flex:1;min-height:0;overflow:auto;padding:12px 16px 14px}
+.proofbody::-webkit-scrollbar{width:8px}
+.proofbody::-webkit-scrollbar-thumb{background:#24406b;border-radius:8px}
+.lead{margin:0 0 12px;font-size:14px;line-height:1.75;color:var(--muted)}
+.lead b{color:var(--txt)}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:0 0 8px;
+  background:rgba(16,29,53,.66);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.sn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(167,139,250,.16);color:var(--purple);border:1px solid rgba(167,139,250,.4);
+  font-size:13px;font-weight:800}
+.step h3{margin:1px 0 6px;font-size:14px;font-weight:700;color:#dce9ff}
+.eq{font-size:16.5px;line-height:1.98;font-family:"Cambria Math","Times New Roman",serif;
+  color:#f3f8ff;letter-spacing:.2px}
+.eq.alt{color:var(--cyan)}
+.eq small{font-family:inherit;color:var(--muted);font-size:14px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:-.42em;
+  margin:0 .16em;line-height:1.12}
+.frac>span{padding:0 .26em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding-bottom:.06em}
+.note{font-size:13px;color:var(--muted);line-height:1.7;margin-top:5px}
+.concl{margin:0 0 12px;border:1px solid rgba(36,230,218,.5);border-radius:12px;
+  background:linear-gradient(135deg,rgba(36,230,218,.12),rgba(167,139,250,.08));
+  padding:12px 14px}
+.concl .ct{font-size:14px;font-weight:800;color:var(--cyan);margin-bottom:7px}
+.concl .eq{font-size:18px}
+.concl p{margin:8px 0 0;font-size:13.5px;line-height:1.8;color:#dbe7fb}
+.concl p b{color:var(--gold)}
+.tip{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.7;
+  border-left:3px solid var(--gold);padding-left:10px}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr;grid-template-rows:minmax(320px,1fr) minmax(280px,1fr);overflow:auto}
+  .mini{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="logo"></div>
+    <div class="title">平抛运动 · <em>等速率位置形成椭圆</em></div>
+    <div class="sub">同一点左右抛出 · 瞬时速率 = v 的所有位置 · 左演示 / 右证明</div>
+  </div>
+
+  <main class="layout">
+    <!-- 左：动画演示 -->
+    <section class="panel">
+      <div class="phead"><span class="tag">动画演示</span> 彩色小球从同一点向左向右抛出 <span class="hint">轨迹线 ≠ 等速率椭圆线</span></div>
+      <div class="stagebody">
+        <canvas id="cv"></canvas>
+        <div class="legend">
+          <span><i class="l1"></i>小球抛物线轨迹</span>
+          <span><i class="l2"></i>等速率椭圆（速率 = v）</span>
+          <span><span class="dot"></span>速率恰为 v 的位置</span>
+        </div>
+      </div>
+      <div class="ctrl">
+        <label>目标速率 v
+          <input type="range" id="vRange" min="2" max="9" step="0.1" value="6">
+          <b id="vVal">6.0</b> m/s
+        </label>
+        <button id="playBtn">暂停</button>
+        <button id="resetBtn">重置</button>
+        <label>速度 <select id="speedSel">
+          <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+        </select></label>
+        <label><input type="checkbox" id="trajChk" checked> 显示轨迹</label>
+        <span class="mini">a = v²/2g = <b id="aVal">1.80</b> m，b = v²/4g = <b id="bVal">0.90</b> m</span>
+      </div>
+    </section>
+
+    <!-- 右：数学证明 -->
+    <section class="panel">
+      <div class="phead"><span class="tag gold">数学证明</span> 为什么这些位置落在同一个椭圆上</div>
+      <div class="proofbody">
+        <p class="lead">以抛出点 <b>O</b> 为原点，<b>水平向右为 x 轴正方向、竖直向下为 y 轴正方向</b>。设某小球的水平初速度为 v₀（向左抛出时 v₀&lt;0），目标速率为 v，重力加速度 g。</p>
+
+        <div class="concl">
+          <div class="ct">结论：等速率曲线是椭圆</div>
+          <div class="eq">a = <span class="frac"><span>v²</span><span>2g</span></span> （水平半长轴）&nbsp;,&nbsp; b = <span class="frac"><span>v²</span><span>4g</span></span> （竖直半短轴）</div>
+          <p>椭圆中心 <b>C(0, v²/4g)</b>，恒有 <b>a = 2b</b>，且曲线必过抛出点 <b>O</b>（因为 v₀ = ±v 时 t = 0）。左右两支对称，正对应水平初速度可正可负。</p>
+        </div>
+        <div class="step"><div class="sn">01</div><div>
+          <h3>写出平抛运动方程</h3>
+          <div class="eq">x = v₀ t ，&nbsp; y = <span class="frac"><span>1</span><span>2</span></span> g t²</div>
+          <div class="eq">v<sub>x</sub> = v₀ ，&nbsp; v<sub>y</sub> = g t</div>
+        </div></div>
+
+        <div class="step"><div class="sn">02</div><div>
+          <h3>瞬时速率由两个分量合成</h3>
+          <div class="eq">u² = v<sub>x</sub>² + v<sub>y</sub>² = v₀² + (gt)²</div>
+        </div></div>
+
+        <div class="step"><div class="sn">03</div><div>
+          <h3>锁定「速率恰为 v」的时刻</h3>
+          <div class="eq">v² = v₀² + g²t² &nbsp;⟹&nbsp; v₀² = v² − g²t²</div>
+          <div class="note">只有 |v₀| ≤ v 的小球能达到该速率；所需时间 t = √(v²−v₀²)/g，初速度越接近 ±v，越早达标。</div>
+        </div></div>
+
+        <div class="step"><div class="sn">04</div><div>
+          <h3>消去 v₀ 与 t，得到位置关系</h3>
+          <div class="eq">t² = <span class="frac"><span>2y</span><span>g</span></span> ，&nbsp; x² = v₀²t² = (v² − g²t²)t²</div>
+          <div class="eq alt">x² = <span class="frac"><span>2v²y</span><span>g</span></span> − 4y²</div>
+        </div></div>
+
+        <div class="step"><div class="sn">05</div><div>
+          <h3>配方化为标准方程</h3>
+          <div class="eq">x² + 4y² = <span class="frac"><span>2v²y</span><span>g</span></span></div>
+          <div class="eq">x² + 4( y − <span class="frac"><span>v²</span><span>4g</span></span> )² = <span class="frac"><span>v⁴</span><span>4g²</span></span></div>
+          <div class="eq alt"> <span class="frac"><span>x²</span><span>a²</span></span> + <span class="frac"><span>(y − b)²</span><span>b²</span></span> = 1</div>
+        </div></div>
+
+        <div class="tip">拖动左侧滑块改变 v：a、b 都正比于 v²，所以 v 越大椭圆越大；把 v 调小，只有 |v₀| ≤ v 的小球能达标。</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+'use strict';
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const wrap = cv.parentElement;
+const G = 10;            // 重力加速度 m/s²（教学取值）
+const VMAX = 9;          // 滑块上限，用于确定固定比例尺
+let V = 6;               // 目标速率 m/s
+let N = 29;              // 小球数量
+let balls = [];
+let W = 0, H = 0, S = 70, OX = 0, OY = 60;
+let prog = 0, hold = 0, playing = true, speed = 1, showTraj = true;
+let last = 0;
+
+function buildBalls(){
+  balls = [];
+  const sorted = [];
+  for(let i=0;i<N;i++){
+    const v0 = -V + 2*V*i/(N-1);
+    const hue = 198 - 180*(i/(N-1));           // 左冷(青蓝) → 右暖(橙红)
+    const hitT = Math.sqrt(Math.max(0, V*V - v0*v0))/G;
+    balls.push({v0,hue,hitT,hit:false,hx:0,hy:0,
+      col:'hsl('+hue.toFixed(0)+' 96% 64%)',
+      dark:'hsl('+hue.toFixed(0)+' 90% 34%)'});
+  }
+}
+function ellipse(){
+  const a = V*V/(2*G), b = V*V/(4*G);
+  return {a,b,cx:OX,cy:OY+b*S,rx:a*S,ry:b*S};
+}
+function px(x){ return OX + x*S; }
+function py(y){ return OY + y*S; }
+
+function resize(){
+  const r = wrap.getBoundingClientRect();
+  W = Math.max(320,r.width); H = Math.max(280,r.height);
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  cv.style.width = W+'px'; cv.style.height = H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const sByW = (W*0.84)/((VMAX*VMAX)/G);
+  const sByH = (H*0.60)/((VMAX*VMAX)/(2*G));
+  S = Math.min(sByW,sByH);
+  OX = W*0.5; OY = Math.max(50,H*0.10);
+  draw();
+}
+
+function updateHits(){
+  const t = prog*(V/G);
+  for(const b of balls){
+    if(!b.hit && t >= b.hitT - 1e-9){
+      b.hit = true;
+      b.hx = b.v0*b.hitT;
+      b.hy = 0.5*G*b.hitT*b.hitT;
+    }
+  }
+}
+
+/* ---------- 绘制 ---------- */
+function gridAndAxes(){
+  ctx.save();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(90,130,190,.10)';
+  const step = 0.5*S;
+  for(let x=OX%step; x<W; x+=step){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke(); }
+  for(let y=OY%step; y<H; y+=step){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke(); }
+  // 坐标轴
+  ctx.strokeStyle = 'rgba(150,185,235,.55)'; ctx.lineWidth = 1.5;
+  ctx.beginPath();ctx.moveTo(OX,OY);ctx.lineTo(W-14,OY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(OX,OY);ctx.lineTo(OX,H-14);ctx.stroke();
+  ctx.fillStyle = '#c9dcff'; ctx.font = '600 13px "Microsoft YaHei",sans-serif';
+  ctx.fillText('x',W-24,OY-9); ctx.fillText('y',OX+9,H-18);
+  ctx.fillStyle = '#fff'; ctx.beginPath();ctx.arc(OX,OY,4,0,Math.PI*2);ctx.fill();
+  ctx.fillText('O',OX-22,OY-10);
+  ctx.fillStyle = 'rgba(167,189,221,.85)'; ctx.font = '12px "Microsoft YaHei",sans-serif';
+  ctx.fillText('竖直向下为正',OX+12,OY+18);
+  ctx.restore();
+}
+
+function drawEllipseBase(){
+  const e = ellipse();
+  ctx.save();
+  ctx.setLineDash([7,7]); ctx.lineWidth = 1.6;
+  ctx.strokeStyle = 'rgba(36,230,218,.42)';
+  ctx.beginPath();ctx.ellipse(e.cx,e.cy,e.rx,e.ry,0,0,Math.PI*2);ctx.stroke();
+  ctx.setLineDash([]);
+  // 中心 C 与两条半轴
+  ctx.fillStyle = 'rgba(36,230,218,.9)';
+  ctx.beginPath();ctx.arc(e.cx,e.cy,3,0,Math.PI*2);ctx.fill();
+  ctx.font = '12px "Microsoft YaHei",sans-serif';
+  ctx.fillText('C',e.cx+7,e.cy+4);
+  ctx.strokeStyle = 'rgba(36,230,218,.45)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(e.cx,e.cy);ctx.lineTo(e.cx+e.rx,e.cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(e.cx,e.cy);ctx.lineTo(e.cx,e.cy+e.ry);ctx.stroke();
+  ctx.fillStyle = 'rgba(36,230,218,.95)';ctx.font='600 13px Cambria Math,serif';
+  ctx.fillText('a',e.cx+e.rx/2-4,e.cy-7);
+  ctx.fillText('b',e.cx+7,e.cy+e.ry/2);
+  // 右上角标注
+  ctx.font = '600 14px "Microsoft YaHei",sans-serif';
+  ctx.fillStyle = '#24e6da';
+  ctx.textAlign = 'right';
+  ctx.fillText('等速率曲线  v = '+V.toFixed(1)+' m/s', W-14, OY+22);
+  ctx.textAlign = 'left';
+  ctx.restore();
+}
+
+function drawGrowingEllipse(){
+  // 按 v0 排序，只连接相邻两个都已达标的点 → 弧从抛出点向两侧生长，最终在最低点闭合
+  const s = balls.slice().sort((p,q)=>p.v0-q.v0);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(36,230,218,.98)';
+  ctx.lineWidth = 3.2; ctx.lineCap='round';
+  ctx.shadowColor = 'rgba(36,230,218,.9)'; ctx.shadowBlur = 14;
+  ctx.beginPath();
+  let any=false;
+  for(let i=1;i<s.length;i++){
+    if(s[i-1].hit && s[i].hit){
+      ctx.moveTo(px(s[i-1].hx),py(s[i-1].hy));
+      ctx.lineTo(px(s[i].hx),py(s[i].hy));
+      any=true;
+    }
+  }
+  if(any) ctx.stroke();
+  ctx.restore();
+}
+
+function drawTrajectory(b,t){
+  if(!showTraj) return;
+  const tEnd = Math.min(t, b.hitT);       // 轨迹在椭圆上收口
+  if(tEnd <= 1e-6) return;
+  ctx.save();
+  ctx.strokeStyle = b.col; ctx.globalAlpha = .34; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(OX,OY);
+  const steps = 30;
+  for(let i=1;i<=steps;i++){
+    const tt = tEnd*i/steps;
+    ctx.lineTo(px(b.v0*tt), py(0.5*G*tt*tt));
+  }
+  ctx.stroke(); ctx.restore();
+}
+
+function drawBall(cx,cy,r,b,alpha){
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.shadowColor = b.col; ctx.shadowBlur = 16;
+  const g = ctx.createRadialGradient(cx-r*.36,cy-r*.42,r*.05,cx,cy,r);
+  g.addColorStop(0,'#ffffff');
+  g.addColorStop(.22,b.col);
+  g.addColorStop(.72,b.dark);
+  g.addColorStop(1,'rgba(6,12,24,.95)');
+  ctx.fillStyle=g; ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle='rgba(255,255,255,.92)';
+  ctx.beginPath();ctx.ellipse(cx-r*.31,cy-r*.36,r*.23,r*.13,-.5,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
+
+function drawHitPoint(b){
+  const x=px(b.hx), y=py(b.hy);
+  ctx.save();
+  ctx.shadowColor='#ffffff';ctx.shadowBlur=12;
+  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(x,y,3.1,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;ctx.strokeStyle=b.col;ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.arc(x,y,6.2,0,Math.PI*2);ctx.stroke();
+  ctx.restore();
+}
+
+function draw(){
+  if(!W||!H) return;
+  ctx.clearRect(0,0,W,H);
+  gridAndAxes();
+  drawEllipseBase();
+  const t = prog*(V/G);
+  // 轨迹 → 达标点 → 生长中的椭圆 → 小球
+  for(const b of balls) drawTrajectory(b,t);
+  for(const b of balls) if(b.hit) drawHitPoint(b);
+  drawGrowingEllipse();
+  for(const b of balls){
+    if(b.hit) continue;                  // 达标即定格为亮点，小球本体不再前冲
+    drawBall(px(b.v0*t),py(0.5*G*t*t),7.2,b,1);
+  }
+}
+
+/* ---------- 交互 ---------- */
+function setV(v){
+  V = Math.max(2,Math.min(VMAX,v));
+  document.getElementById('vRange').value = V;
+  document.getElementById('vVal').textContent = V.toFixed(1);
+  document.getElementById('aVal').textContent = (V*V/(2*G)).toFixed(2);
+  document.getElementById('bVal').textContent = (V*V/(4*G)).toFixed(2);
+  buildBalls(); prog=0; hold=0;
+  draw();
+}
+function reset(){ prog=0;hold=0;for(const b of balls)b.hit=false;draw(); }
+document.getElementById('vRange').addEventListener('input',e=>setV(parseFloat(e.target.value)));
+document.getElementById('playBtn').addEventListener('click',e=>{
+  playing=!playing; e.target.textContent = playing?'暂停':'播放';
+});
+document.getElementById('resetBtn').addEventListener('click',reset);
+document.getElementById('speedSel').addEventListener('change',e=>{speed=parseFloat(e.target.value)});
+document.getElementById('trajChk').addEventListener('change',e=>{showTraj=e.target.checked;draw()});
+
+function frame(now){
+  const dt = Math.max(0,Math.min((now-last)/1000,0.05)); last=now;
+  if(playing){
+    if(prog<1){ prog=Math.min(1,prog+dt*speed/6); updateHits(); }
+    else { hold+=dt*speed; if(hold>1.8) reset(); }
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+
+/* 无头验证 / 调试钩子（同步步进，不依赖 rAF） */
+window.__dbg = {
+  state(){return {V,prog,S,OX,OY,n:balls.length,hit:balls.filter(b=>b.hit).length,
+    a:V*V/(2*G),b:V*V/(4*G)};},
+  setV(v){setV(v);},
+  step(n){for(let i=0;i<(n||1);i++){prog=Math.min(1,prog+1/240);updateHits();}draw();},
+  finish(){prog=1;updateHits();draw();},
+  reset(){reset();},
+  hitData(){return balls.filter(b=>b.hit).map(b=>({v0:b.v0,hx:b.hx,hy:b.hy,hitT:b.hitT}));}
+};
+
+buildBalls(); setV(V); resize();
+window.addEventListener('resize',resize);
+requestAnimationFrame(t=>{last=t;frame(t)});
+})();
+</script>
+</body>
+</html>
