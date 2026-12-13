@@ -182,9 +182,10 @@ ol.questions li{line-height:1.9;margin-bottom:8px}
           I = <span class="frac"><span class="num">BLv</span><span class="den">R</span></span> = <span class="frac"><span class="num">B·(2x tanθ)·v</span><span class="den">R</span></span> = 2.5·x·v（B=0.5, tanθ=1/2, R=0.2）。<br>
           I 恒定 ⇒ <b>x·v = 常数</b>。从 x₁=1 到 x₂=2：<b>v₂ = v₁/2</b>。<br>
           电流 I = 2.5·x₁·v₁ = 2.5v₁（恒定）。<br>
-          时间：由 v = <span class="frac"><span class="num">dx</span><span class="den">dt</span></span> = <span class="frac"><span class="num">v₁</span><span class="den">x</span></span> ⇒ dt = <span class="frac"><span class="num">x dx</span><span class="den">v₁</span></span>，<br>
-          t = ∫₁² <span class="frac"><span class="num">x dx</span><span class="den">v₁</span></span> = <span class="frac"><span class="num">3</span><span class="den">2v₁</span></span>。<br>
-          焦耳热 Q = I²Rt = (2.5v₁)² × 0.2 × <span class="frac"><span class="num">3</span><span class="den">2v₁</span></span> = <b>1.875 v₁</b>。
+          <b>焦耳热用磁通量法（无需算时间）</b>：电流恒定时 Q = I²Rt = I·(IRt) = I·ΔΦ，因为 IR = E、E·t = ΔΦ。<br>
+          面积增量用梯形几何：L₁=x₁=1 m，L₂=x₂=2 m，ΔS = <span class="frac"><span class="num">(L₁+L₂)(x₂−x₁)</span><span class="den">2</span></span> = <span class="frac"><span class="num">(1+2)×1</span><span class="den">2</span></span> = 1.5 m²，<br>
+          ΔΦ = B·ΔS = 0.5 × 1.5 = 0.75 Wb，<br>
+          故 Q = I·ΔΦ = 2.5v₁ × 0.75 = <b>1.875 v₁</b>（全程只用几何与恒定电流关系）。
         </div>
       </details>
       <details class="step">
@@ -199,10 +200,10 @@ ol.questions li{line-height:1.9;margin-bottom:8px}
         </div>
       </details>
       <details class="step">
-        <summary>标准答案的“磁通量法”（等价，不用求时间）</summary>
+        <summary>📎 老师参考 · 变量代换求时间（高考不作要求）</summary>
         <div class="step-a">
-          答案用 ΔΦ/Δt = v₁BL₁ 与 ΔΦ = <span class="frac"><span class="num">1</span><span class="den">2</span></span>BL₁²(x₂−x₁)... 本质是同一个 I²Rt。<br>
-          本解用 t = ∫x dx/v₁ 直接算时间，物理更透明；两法结果一致：a = 0.125 或 2 m/s²。
+          若坚持求时间：由 v = <span class="frac"><span class="num">dx</span><span class="den">dt</span></span> = <span class="frac"><span class="num">v₁</span><span class="den">x</span></span> 得 dt = <span class="frac"><span class="num">x dx</span><span class="den">v₁</span></span>，t = ∫<sub>1</sub><sup>2</sup><span class="frac"><span class="num">x dx</span><span class="den">v₁</span></span> = <span class="frac"><span class="num">3</span><span class="den">2v₁</span></span>，再代入 Q=I²Rt 同样得 1.875v₁。<br>
+          这一路径要用到积分，<b>高考不作要求</b>；主线用的 Q = I·ΔΦ 只需梯形面积，结果一致。本栏仅供老师核对。
         </div>
       </details>
     </div>
@@ -214,7 +215,7 @@ ol.questions li{line-height:1.9;margin-bottom:8px}
       <details class="coll"><summary>⚠️ 易错点3：两个 a 不要丢解</summary>
         <div class="coll-body">方程 v₁²−2.5v₁+1=0 有两个正根 0.5 和 2，对应 a=0.125 和 2 m/s²。评分标准中⑬式占 2 分，只写一个要扣分。</div></details>
       <details class="coll"><summary>⚠️ 易错点4：焦耳热用 I²Rt 需算时间</summary>
-        <div class="coll-body">电流恒定但速度变化，时间不能写成 (x₂−x₁)/v。用 v=v₁/x 得 dt=x dx/v₁，积分得 t=3/(2v₁)，Q=1.875v₁。</div></details>
+        <div class="coll-body">电流恒定但速度变化，时间不能写成 (x₂−x₁)/v。<b>正解是避开时间</b>：恒定电流下 Q = I·ΔΦ，ΔΦ = B·(L₁+L₂)(x₂−x₁)/2 = 0.75 Wb，故 Q = 1.875v₁。</div></details>
       <details class="coll"><summary>💡 总结：导轨-导体棒题三步走</summary>
         <div class="coll-body">① 几何定 L(x)；② E=BLv、I=E/R 写出电学量；③ 牛顿第二定律或动能定理（含焦耳热）收官。电流恒定时抓住 x·v=常数。</div></details>
     </div>
@@ -243,9 +244,9 @@ ol.questions li{line-height:1.9;margin-bottom:8px}
         <details class="step" open>
           <summary>推导③ 电流恒定与焦耳热</summary>
           <div class="step-a">
-            I = 2.5 x v = 常数 ⇒ v = v₁/x，v₂ = v₁/2。<br>
-            <div class="eq">t = ∫<sub>1</sub><sup>2</sub><span class="frac"><span class="num">x dx</span><span class="den">v₁</span></span> = <span class="frac"><span class="num">3</span><span class="den">2v₁</span></span>，　Q = I²Rt = (2.5v₁)²·0.2·<span class="frac"><span class="num">3</span><span class="den">2v₁</span></span> = 1.875 v₁</div>
-            （本题用 v=v₁/x 作变量代换，等价于答案的磁通量法。）
+            I = 2.5 x v = 常数 ⇒ x·v = x₁v₁，v₂ = v₁/2。<br>
+<div class="eq">Q = I²Rt = I·ΔΦ，　ΔS = <span class="frac"><span class="num">(L₁+L₂)(x₂−x₁)</span><span class="den">2</span></span> = 1.5 m²，　ΔΦ = BΔS = 0.75 Wb　⇒ Q = 2.5v₁ × 0.75 = 1.875 v₁</div>
+            恒定电流下 I·ΔΦ = I·(E t) = I²Rt，只需梯形面积，<b>不涉及积分</b>。
           </div>
         </details>
         <details class="step">
