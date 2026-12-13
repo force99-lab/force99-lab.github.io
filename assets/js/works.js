@@ -7642,6 +7642,12 @@ const WORKS = [
       desc:"同一点左右抛出的一簇小球，落地前速率恰为 v 的位置落在同一个椭圆上；拖动滑块看抛物线轨迹长成闭合椭圆，右侧附完整配方证明。",
       icon:"🔵", cover:"assets/img/pingpao-equal-speed-ellipse-cover.png", link:"animations/pingpao-equal-speed-ellipse.html", date:"2026-12-12", tag:"力学"
     }
+,
+      {
+      type:"solve", title:"倾斜-水平导轨双磁场三问",
+      desc:"倾斜段两种磁场下的稳定电流与速度，水平段双棒动量守恒与相遇问题，精细 v-t 图像配合动量定理通关。",
+      icon:"🧬", cover:"assets/img/dual-field-rail-cover.png", link:"solutions/dual-field-rail-threepage.html", date:"2026-12-13", tag:"电磁感应"
+    }
 ];
 
 
