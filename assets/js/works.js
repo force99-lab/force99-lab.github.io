@@ -7648,6 +7648,12 @@ const WORKS = [
       desc:"倾斜段两种磁场下的稳定电流与速度，水平段双棒动量守恒与相遇问题，精细 v-t 图像配合动量定理通关。",
       icon:"🧬", cover:"assets/img/dual-field-rail-cover.png", link:"solutions/dual-field-rail-threepage.html", date:"2026-12-13", tag:"电磁感应"
     }
+,
+      {
+      type:"solve", title:"弹簧耦合双球碰撞 · 精细速度图像",
+      desc:"三轨道双弹簧四球系统，弹性碰撞冲量、弹性势能最大值与第三次恢复原长速度，配合精细 v-t 图像逐段通关。",
+      icon:"🌀", cover:"assets/img/spring-double-ball-collision-cover.png", link:"solutions/spring-double-ball-collision-threepage.html", date:"2026-12-13", tag:"力学"
+    }
 ];
 
 
