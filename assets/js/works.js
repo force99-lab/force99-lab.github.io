@@ -7654,6 +7654,12 @@ const WORKS = [
       desc:"三轨道双弹簧四球系统，弹性碰撞冲量、弹性势能最大值与第三次恢复原长速度，配合精细 v-t 图像逐段通关。",
       icon:"🌀", cover:"assets/img/spring-double-ball-collision-cover.png", link:"solutions/spring-double-ball-collision-threepage.html", date:"2026-12-13", tag:"力学"
     }
+,
+      {
+      type:"solve", title:"长木板双物块碰撞与挡板多次反弹",
+      desc:"2027郴州一模第15题三页式精讲：匀加速追及、等质量弹性碰撞交换速度、碰板反弹动量守恒与等比数列，配精细v-t图与受力分析。",
+      icon:"💥", cover:"assets/img/board-double-block-baffle-cover.png", link:"solutions/board-double-block-baffle-threepage.html", date:"2026-12-13", tag:"力学"
+    }
 ];
 
 
