@@ -113,109 +113,127 @@ details.step[open]>summary::before{content:'\25BC'}
 <section class="page" id="page1">
   <h2 class="sec-title">② 物理过程动画（自动循环 · 无需脚本）</h2>
   <div class="anim-card"><svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="p1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ff8fa3"/></marker>
+<marker id="p1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#37d6c6"/></marker>
+</defs>
 <rect x="0" y="0" width="900" height="400" rx="10" fill="#0a1628"/>
-<text x="18" y="26" fill="#fff" font-size="15" font-weight="bold">图甲 · 绳张紧：A 绕 B 转动，B 沿槽右移（绳与槽夹角 90°→60°）</text>
-<text x="18" y="47" fill="#9fb6d4" font-size="12">沿槽方向动量守恒 ⇒ 质心沿槽匀速 v₀/2</text>
+<text x="18" y="26" fill="#fff" font-size="15" font-weight="bold">图甲 · 绳张紧：A 绕 B 转动，B 沿槽右移（绳与槽夹角 90°→60°，等时间推进）</text>
+<text x="18" y="47" fill="#9fb6d4" font-size="12">沿槽动量守恒 ⇒ 质心沿槽匀速 v₀/2　｜　粉箭头 v_A 方向连续转 0°→26.7°，青箭头 v_B 从 0 增长（放大显示）</text>
 <!-- 光滑小槽 -->
-<rect x="40" y="274" width="820" height="12" rx="3" fill="#123052" stroke="#3b6ea8" stroke-width="1"/>
-<line x1="40" y1="280" x2="860" y2="280" stroke="#6aa9ff" stroke-width="1" stroke-dasharray="6 5"/>
-<text x="62" y="300" fill="#6aa9ff" font-size="12">光滑小槽 MN（B 只能沿槽运动）</text>
+<rect x="40" y="299" width="820" height="12" rx="3" fill="#123052" stroke="#3b6ea8" stroke-width="1"/>
+<line x1="40" y1="305" x2="860" y2="305" stroke="#6aa9ff" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="300" y="326" fill="#6aa9ff" font-size="11">光滑小槽 MN（B 只能沿槽运动）</text>
 <!-- 绳 -->
-<line x1="180" y1="280" x2="180" y2="130" stroke="#f5d76e" stroke-width="2.4">
-  <animate attributeName="x1" values="180.0;267.0;354.3;442.5;354.3;267.0;180.0" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite" calcMode="linear" /><animate attributeName="y1" values="280;280;280;280;280;280;280" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite" calcMode="linear" /><animate attributeName="x2" values="180.0;293.0;405.6;517.5;405.6;293.0;180.0" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite" calcMode="linear" /><animate attributeName="y2" values="130.0;132.3;139.0;150.1;139.0;132.3;130.0" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite" calcMode="linear" />
+<line x1="210" y1="305" x2="210.0" y2="105.0" stroke="#f5d76e" stroke-width="2.4">
+  <animate attributeName="x1" values="210.0;210.0;210.0;210.1;210.2;210.4;210.6;211.0;211.5;212.1;212.8;213.6;214.5;213.6;212.8;212.1;211.5;211.0;210.6;210.4;210.2;210.1;210.0;210.0" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="x2" values="210.0;219.1;228.2;237.2;246.2;255.1;263.9;272.6;281.3;289.8;298.2;306.4;314.5;306.4;298.2;289.8;281.3;272.6;263.9;255.1;246.2;237.2;228.2;219.1" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="y2" values="105.0;105.2;105.8;106.8;108.3;110.1;112.2;114.7;117.6;120.7;124.1;127.8;131.8;127.8;124.1;120.7;117.6;114.7;112.2;110.1;108.3;106.8;105.8;105.2" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
 </line>
 <!-- 质心标记 -->
 <g>
-  <animateTransform attributeName="transform" type="translate" values="180.0,252;280.0,252;380.0,252;480.0,252;380.0,252;280.0,252;180.0,252" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
+  <animateTransform attributeName="transform" type="translate" values="210.0,253;214.5,253;219.1,253;223.6,253;228.2,253;232.7,253;237.3,253;241.8,253;246.4,253;250.9,253;255.5,253;260.0,253;264.5,253;260.0,253;255.5,253;250.9,253;246.4,253;241.8,253;237.3,253;232.7,253;228.2,253;223.6,253;219.1,253;214.5,253" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
   <path d="M0,-7 L7,0 L0,7 L-7,0 Z" fill="#37d6c6" opacity=".9"/>
-  <text x="10" y="4" fill="#37d6c6" font-size="11">质心C</text>
+  <text x="10" y="-8" fill="#37d6c6" font-size="11">质心C</text>
 </g>
-<!-- B 球 -->
+<!-- B 球 + 渐变速度箭头 -->
 <g>
-  <animateTransform attributeName="transform" type="translate" values="180.0,280;267.0,280;354.3,280;442.5,280;354.3,280;267.0,280;180.0,280" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <circle cx="0" cy="0" r="15" fill="#6aa9ff" stroke="#cfe3ff" stroke-width="1.5"/>
-  <text x="0" y="5" fill="#0a1628" font-size="13" font-weight="bold" text-anchor="middle">B</text>
+  <animateTransform attributeName="transform" type="translate" values="210.0,305;210.0,305;210.0,305;210.1,305;210.2,305;210.4,305;210.6,305;211.0,305;211.5,305;212.1,305;212.8,305;213.6,305;214.5,305;213.6,305;212.8,305;212.1,305;211.5,305;211.0,305;210.6,305;210.4,305;210.2,305;210.1,305;210.0,305;210.0,305" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <circle cx="0" cy="0" r="14" fill="#6aa9ff" stroke="#cfe3ff" stroke-width="1.5"/>
+  <text x="0" y="5" fill="#0a1628" font-size="12" font-weight="bold" text-anchor="middle">B</text>
+  <line x1="0" y1="0" x2="0.0" y2="0" stroke="#37d6c6" stroke-width="3" marker-end="url(#p1b)">
+    <animate attributeName="x2" values="0.0;0.4;1.5;3.3;5.7;8.8;12.3;16.4;20.7;25.4;30.3;35.4;40.6;35.4;30.3;25.4;20.7;16.4;12.3;8.8;5.7;3.3;1.5;0.4" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  </line>
+  <text x="26" y="-12" fill="#37d6c6" font-size="11">v_B</text>
 </g>
-<!-- A 球 -->
+<!-- A 球 + 渐变速度箭头（方向随时间旋转） -->
 <g>
-  <animateTransform attributeName="transform" type="translate" values="180.0,130.0;293.0,132.3;405.6,139.0;517.5,150.1;405.6,139.0;293.0,132.3;180.0,130.0" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <circle cx="0" cy="0" r="15" fill="#e94560" stroke="#ffd0d8" stroke-width="1.5"/>
-  <text x="0" y="5" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">A</text>
-  <line x1="0" y1="0" x2="62" y2="0" stroke="#ff8fa3" stroke-width="2.6"/>
-  <polygon points="62,0 53,-5 53,5" fill="#ff8fa3"/>
-  <text x="30" y="-10" fill="#ff8fa3" font-size="12" text-anchor="middle">v₀</text>
+  <animateTransform attributeName="transform" type="translate" values="210.0,105.0;219.1,105.2;228.2,105.8;237.2,106.8;246.2,108.3;255.1,110.1;263.9,112.2;272.6,114.7;281.3,117.6;289.8,120.7;298.2,124.1;306.4,127.8;314.5,131.8;306.4,127.8;298.2,124.1;289.8,120.7;281.3,117.6;272.6,114.7;263.9,112.2;255.1,110.1;246.2,108.3;237.2,106.8;228.2,105.8;219.1,105.2" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <circle cx="0" cy="0" r="14" fill="#e94560" stroke="#ffd0d8" stroke-width="1.5"/>
+  <text x="0" y="5" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">A</text>
+  <line x1="0" y1="0" x2="82.0" y2="-0.0" stroke="#ff8fa3" stroke-width="2.8" marker-end="url(#p1a)">
+    <animate attributeName="x2" values="82.0;81.9;81.7;81.3;80.7;80.0;79.2;78.3;77.3;76.2;75.1;73.9;72.8;73.9;75.1;76.2;77.3;78.3;79.2;80.0;80.7;81.3;81.7;81.9" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="-0.0;-3.7;-7.4;-11.0;-14.5;-17.9;-21.1;-24.1;-27.0;-29.7;-32.2;-34.5;-36.7;-34.5;-32.2;-29.7;-27.0;-24.1;-21.1;-17.9;-14.5;-11.0;-7.4;-3.7" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  </line>
+  <text x="46" y="-12" fill="#ff8fa3" font-size="11">v_A</text>
 </g>
-<text x="18" y="382" fill="#f5d76e" font-size="13">质心位移 = v₀t₀/2　｜　几何：x(质心) = x_B + (L/2)cosφ，φ=60° ⇒ x_B = v₀t₀/2 − L/4</text>
+<text x="18" y="352" fill="#f5d76e" font-size="12.5">质心位移 = v₀t₀/2　｜　几何 x(质心)=x_B+(L/2)cosφ，φ=60° ⇒ x_B = v₀t₀/2 − L/4</text>
+<text x="18" y="374" fill="#9fb6d4" font-size="11.5">|v_A|≈v₀ 基本不变，方向连续偏转；v_B 从 0 增大到 0.113v₀（箭头放大 4× 显示）</text>
 </svg></div>
   <div class="anim-card" style="margin-top:16px"><svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<marker id="arY" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#f5d76e"/></marker>
-<marker id="arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#37d6c6"/></marker>
-<marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ff8fa3"/></marker>
+<marker id="p4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ff8fa3"/></marker>
+<marker id="p4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#37d6c6"/></marker>
+<marker id="p4r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#f5d76e"/></marker>
 </defs>
 <rect x="0" y="0" width="900" height="400" rx="10" fill="#0a1628"/>
-<text x="18" y="26" fill="#fff" font-size="15" font-weight="bold">速度矢量合成：v_A = v_(A/B) + v_B（图甲核心）</text>
-<text x="18" y="46" fill="#9fb6d4" font-size="12">绳长不变 ⇒ v_(A/B) ⊥ 绳；B 受槽约束 ⇒ v_B 沿槽；A 对地速度是二者矢量和</text>
-<!-- ① 装置与约束 -->
-<text x="40" y="74" fill="#37d6c6" font-size="13" font-weight="bold">① 装置与约束</text>
-<rect x="40" y="308" width="270" height="10" rx="3" fill="#123052" stroke="#3b6ea8" stroke-width="1"/>
-<line x1="40" y1="313" x2="310" y2="313" stroke="#6aa9ff" stroke-width="1" stroke-dasharray="6 5"/>
-<text x="44" y="338" fill="#6aa9ff" font-size="11">光滑槽 MN：B 只能沿槽 → v_B 沿槽</text>
-<!-- 绳 -->
-<line x1="170" y1="310" x2="177.8" y2="220.3" stroke="#f5d76e" stroke-width="2.6">
-  <animate attributeName="x2" values="177.8;193.3;208.0;215.0;208.0;193.3;177.8" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <animate attributeName="y2" values="220.3;223.1;228.4;232.1;228.4;223.1;220.3" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-</line>
-<!-- B -->
-<g><circle cx="170" cy="310" r="13" fill="#6aa9ff" stroke="#cfe3ff" stroke-width="1.4"/>
-<text x="170" y="315" fill="#0a1628" font-size="12" font-weight="bold" text-anchor="middle">B</text></g>
-<!-- A（含相对速度箭头，始终 ⊥ 绳） -->
-<g>
-  <animateTransform attributeName="transform" type="translate" values="177.84401684728923,220.3424771717429;193.29371405922686,223.06667563398383;208.03564355666293,228.4322991667015;215.0,232.05771365940052;208.03564355666293,228.4322991667015;193.29371405922686,223.06667563398383;177.84401684728923,220.3424771717429" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <circle cx="0" cy="0" r="13" fill="#e94560" stroke="#ffd0d8" stroke-width="1.4"/>
-  <text x="0" y="5" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">A</text>
-  <line x1="0" y1="0" x2="63.8" y2="5.6" stroke="#f5d76e" stroke-width="2.8" marker-end="url(#arY)">
-    <animate attributeName="x2" values="63.8;61.8;58.0;55.4;58.0;61.8;63.8" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-    <animate attributeName="y2" values="5.6;16.6;27.0;32.0;27.0;16.6;5.6" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  </line>
-</g>
-<text x="40" y="368" fill="#f5d76e" font-size="12">黄箭头 v_(A/B) ⊥ 绳（绳长不变）</text>
-<!-- ② 放大矢量合成 -->
-<text x="350" y="74" fill="#ff8fa3" font-size="13" font-weight="bold">② 矢量合成（平行四边形法则 · 放大）</text>
-<text x="350" y="96" fill="#9fb6d4" font-size="11">青 v_B　+　黄 v_(A/B)　=　粉 v_A（对角线）</text>
+<text x="18" y="26" fill="#fff" font-size="15" font-weight="bold">图甲核心 · 速度渐变：v_A = v_B + v_(A/B)（等时间推进）</text>
+<text x="18" y="47" fill="#9fb6d4" font-size="12">绳长不变 ⇒ v_(A/B) ⊥ 绳；B 受槽约束 ⇒ v_B 沿槽；两矢量随时间连续变化</text>
+<!-- 左：平行四边形矢量合成 -->
+<text x="30" y="72" fill="#37d6c6" font-size="13" font-weight="bold">① 平行四边形合成（真实比例）</text>
 <!-- 平行四边形虚线辅助边 -->
-<line x1="400" y1="250" x2="608.4" y2="268.2" stroke="#5a7596" stroke-width="1.5" stroke-dasharray="5 4">
-  <animate attributeName="x2" values="608.4;596.4;575.3;562.7;575.3;596.4;608.4" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <animate attributeName="y2" values="268.2;302.6;331.7;343.9;331.7;302.6;268.2" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
+<line x1="120.0" y1="300" x2="320.0" y2="300.0" stroke="#5a7596" stroke-width="1.4" stroke-dasharray="5 4">
+  <animate attributeName="x2" values="320.0;319.8;319.2;318.2;316.8;315.1;313.1;310.9;308.5;305.9;303.2;300.3;297.5;300.3;303.2;305.9;308.5;310.9;313.1;315.1;316.8;318.2;319.2;319.8" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="y2" values="300.0;290.9;281.9;273.1;264.6;256.4;248.5;241.1;234.1;227.6;221.5;215.8;210.6;215.8;221.5;227.6;234.1;241.1;248.5;256.4;264.6;273.1;281.9;290.9" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
 </line>
-<line x1="608.4" y1="268.2" x2="609.2" y2="268.2" stroke="#5a7596" stroke-width="1.5" stroke-dasharray="5 4">
-  <animate attributeName="x1" values="608.4;596.4;575.3;562.7;575.3;596.4;608.4" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <animate attributeName="y1" values="268.2;302.6;331.7;343.9;331.7;302.6;268.2" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <animate attributeName="x2" values="609.2;603.2;592.7;586.3;592.7;603.2;609.2" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <animate attributeName="y2" values="268.2;302.6;331.7;343.9;331.7;302.6;268.2" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
+<line x1="320.0" y1="300.0" x2="320.0" y2="300.0" stroke="#5a7596" stroke-width="1.4" stroke-dasharray="5 4">
+  <animate attributeName="x1" values="320.0;319.6;318.4;316.4;313.6;310.2;306.3;301.8;297.0;291.8;286.3;280.7;274.9;280.7;286.3;291.8;297.0;301.8;306.3;310.2;313.6;316.4;318.4;319.6" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="y1" values="300.0;290.9;281.9;273.1;264.6;256.4;248.5;241.1;234.1;227.6;221.5;215.8;210.6;215.8;221.5;227.6;234.1;241.1;248.5;256.4;264.6;273.1;281.9;290.9" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="x2" values="320.0;319.8;319.2;318.2;316.8;315.1;313.1;310.9;308.5;305.9;303.2;300.3;297.5;300.3;303.2;305.9;308.5;310.9;313.1;315.1;316.8;318.2;319.2;319.8" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="y2" values="300.0;290.9;281.9;273.1;264.6;256.4;248.5;241.1;234.1;227.6;221.5;215.8;210.6;215.8;221.5;227.6;234.1;241.1;248.5;256.4;264.6;273.1;281.9;290.9" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
 </line>
-<!-- v_B（沿槽，青） -->
-<line x1="400" y1="250" x2="400.8" y2="250" stroke="#37d6c6" stroke-width="3.2" marker-end="url(#arC)">
-  <animate attributeName="x2" values="400.8;406.8;417.3;423.7;417.3;406.8;400.8" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
+<!-- v_B 青（沿槽，短） -->
+<line x1="120" y1="300" x2="120.0" y2="300" stroke="#37d6c6" stroke-width="3" marker-end="url(#p4b)">
+  <animate attributeName="x2" values="120.0;120.2;120.8;121.8;123.2;124.9;126.9;129.1;131.5;134.1;136.8;139.7;142.5;139.7;136.8;134.1;131.5;129.1;126.9;124.9;123.2;121.8;120.8;120.2" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
 </line>
-<text x="400.8" y="242" fill="#37d6c6" font-size="11" text-anchor="middle">v_B</text>
-<!-- v_(A/B)（⊥绳，黄，从 v_B 末端起） -->
-<line x1="400.8" y1="250" x2="609.2" y2="268.2" stroke="#f5d76e" stroke-width="3.2" marker-end="url(#arY)">
-  <animate attributeName="x1" values="400.8;406.8;417.3;423.7;417.3;406.8;400.8" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <animate attributeName="x2" values="609.2;603.2;592.7;586.3;592.7;603.2;609.2" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <animate attributeName="y2" values="268.2;302.6;331.7;343.9;331.7;302.6;268.2" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
+<text x="131.3" y="292" fill="#37d6c6" font-size="11" text-anchor="middle">v_B</text>
+<!-- v_(A/B) 黄（从 v_B 末端起，⊥绳） -->
+<line x1="120.0" y1="300" x2="320.0" y2="300.0" stroke="#f5d76e" stroke-width="3" marker-end="url(#p4r)">
+  <animate attributeName="x1" values="120.0;120.2;120.8;121.8;123.2;124.9;126.9;129.1;131.5;134.1;136.8;139.7;142.5;139.7;136.8;134.1;131.5;129.1;126.9;124.9;123.2;121.8;120.8;120.2" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="x2" values="320.0;319.8;319.2;318.2;316.8;315.1;313.1;310.9;308.5;305.9;303.2;300.3;297.5;300.3;303.2;305.9;308.5;310.9;313.1;315.1;316.8;318.2;319.2;319.8" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="y2" values="300.0;290.9;281.9;273.1;264.6;256.4;248.5;241.1;234.1;227.6;221.5;215.8;210.6;215.8;221.5;227.6;234.1;241.1;248.5;256.4;264.6;273.1;281.9;290.9" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
 </line>
-<!-- v_A（对角线，粉） -->
-<line x1="400" y1="250" x2="609.2" y2="268.2" stroke="#ff8fa3" stroke-width="3.8" marker-end="url(#arP)">
-  <animate attributeName="x2" values="609.2;603.2;592.7;586.3;592.7;603.2;609.2" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
-  <animate attributeName="y2" values="268.2;302.6;331.7;343.9;331.7;302.6;268.2" keyTimes="0;0.167;0.333;0.5;0.667;0.833;1" dur="6s" repeatCount="indefinite"/>
+<!-- v_A 粉（对角线） -->
+<line x1="120" y1="300" x2="320.0" y2="300.0" stroke="#ff8fa3" stroke-width="3.6" marker-end="url(#p4a)">
+  <animate attributeName="x2" values="320.0;319.8;319.2;318.2;316.8;315.1;313.1;310.9;308.5;305.9;303.2;300.3;297.5;300.3;303.2;305.9;308.5;310.9;313.1;315.1;316.8;318.2;319.2;319.8" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="y2" values="300.0;290.9;281.9;273.1;264.6;256.4;248.5;241.1;234.1;227.6;221.5;215.8;210.6;215.8;221.5;227.6;234.1;241.1;248.5;256.4;264.6;273.1;281.9;290.9" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
 </line>
-<text x="645" y="150" fill="#ff8fa3" font-size="13" font-weight="bold">v_A = v_B + v_(A/B)</text>
-<text x="645" y="174" fill="#9fb6d4" font-size="11">沿槽：v_Ax + v_B = v₀</text>
-<text x="645" y="194" fill="#9fb6d4" font-size="11">φ=60°：v_B=0.113v₀</text>
-<text x="645" y="214" fill="#9fb6d4" font-size="11">|v_(A/B)|=0.894v₀</text>
-<text x="645" y="234" fill="#9fb6d4" font-size="11">|v_A|=0.994v₀</text>
-<text x="18" y="390" fill="#f5d76e" font-size="12.5">沿槽动量守恒 v_Ax + v_B = v₀　｜　矢量和 v_A = v_(A/B) + v_B　｜　φ：85° → 60°</text>
+<text x="30" y="352" fill="#f5d76e" font-size="12.5">粉色 v_A 终点沿圆弧缓慢下移；青 v_B 从 0 伸长；黄 v_(A/B) 始终 ⊥ 绳</text>
+<text x="30" y="374" fill="#9fb6d4" font-size="11.5">φ=60°：v_B=0.113v₀，|v_(A/B)|=0.894v₀，|v_A|=0.994v₀</text>
+<!-- 右：速端图 hodograph -->
+<text x="470" y="72" fill="#ff8fa3" font-size="13" font-weight="bold">② 速端图：速度端点的渐变轨迹</text>
+<!-- 坐标轴 -->
+<line x1="540" y1="318" x2="865" y2="318" stroke="#4a6a90" stroke-width="1"/>
+<polygon points="865,318 858,314 858,322" fill="#4a6a90"/>
+<text x="843" y="336" fill="#9fb6d4" font-size="11">v_x</text>
+<line x1="540" y1="318" x2="540" y2="13" stroke="#4a6a90" stroke-width="1"/>
+<polygon points="540,13 536,6 544,6" fill="#4a6a90"/>
+<text x="520" y="7" fill="#9fb6d4" font-size="11">v_y</text>
+<!-- A 端点圆弧轨迹（粉色虚线）+ 标注 -->
+<path d="M825.0,318.0 A285,285 0 0 0 792.9,190.5" fill="none" stroke="#ff8fa3" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>
+<text x="770" y="150" fill="#ff8fa3" font-size="11">v_A 端点：|v_A|≈v₀</text>
+<text x="770" y="168" fill="#ff8fa3" font-size="11">方向 0°→26.7°</text>
+<!-- B 端点水平轨迹（青色虚线） -->
+<line x1="540" y1="318" x2="572.1" y2="318" stroke="#37d6c6" stroke-width="1.6" stroke-dasharray="5 4" opacity=".85"/>
+<!-- 从原点出发的瞬时矢量（动态） -->
+<line x1="540" y1="318" x2="825.0" y2="318.0" stroke="#ff8fa3" stroke-width="2.6" marker-end="url(#p4a)">
+  <animate attributeName="x2" values="825.0;824.7;823.8;822.4;820.5;818.1;815.2;812.1;808.6;804.9;801.0;797.0;792.9;797.0;801.0;804.9;808.6;812.1;815.2;818.1;820.5;822.4;823.8;824.7" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="y2" values="318.0;305.1;292.3;279.7;267.5;255.8;244.7;234.1;224.1;214.8;206.1;198.0;190.5;198.0;206.1;214.8;224.1;234.1;244.7;255.8;267.5;279.7;292.3;305.1" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+</line>
+<line x1="540" y1="318" x2="540.0" y2="318" stroke="#37d6c6" stroke-width="3" marker-end="url(#p4b)">
+  <animate attributeName="x2" values="540.0;540.3;541.2;542.6;544.5;546.9;549.8;552.9;556.4;560.1;564.0;568.0;572.1;568.0;564.0;560.1;556.4;552.9;549.8;546.9;544.5;542.6;541.2;540.3" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+</line>
+<!-- 端点动点 -->
+<circle cx="825.0" cy="318.0" r="5" fill="#ff8fa3">
+  <animate attributeName="cx" values="825.0;824.7;823.8;822.4;820.5;818.1;815.2;812.1;808.6;804.9;801.0;797.0;792.9;797.0;801.0;804.9;808.6;812.1;815.2;818.1;820.5;822.4;823.8;824.7" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="cy" values="318.0;305.1;292.3;279.7;267.5;255.8;244.7;234.1;224.1;214.8;206.1;198.0;190.5;198.0;206.1;214.8;224.1;234.1;244.7;255.8;267.5;279.7;292.3;305.1" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+</circle>
+<circle cx="540.0" cy="318" r="5" fill="#37d6c6">
+  <animate attributeName="cx" values="540.0;540.3;541.2;542.6;544.5;546.9;549.8;552.9;556.4;560.1;564.0;568.0;572.1;568.0;564.0;560.1;556.4;552.9;549.8;546.9;544.5;542.6;541.2;540.3" keyTimes="0.0000;0.0435;0.0870;0.1304;0.1739;0.2174;0.2609;0.3043;0.3478;0.3913;0.4348;0.4783;0.5217;0.5652;0.6087;0.6522;0.6957;0.7391;0.7826;0.8261;0.8696;0.9130;0.9565;1.0000" dur="6s" repeatCount="indefinite"/>
+</circle>
+<text x="540" y="336" fill="#9fb6d4" font-size="11">O</text>
+<text x="470" y="352" fill="#37d6c6" font-size="12.5">青点沿横轴从 O 滑到 0.113v₀：v_B 从零连续增长</text>
+<text x="470" y="374" fill="#ff8fa3" font-size="12.5">粉点沿圆弧下滑：v_A 方向连续偏转，大小几乎不变</text>
 </svg></div>
   <div class="anim-card" style="margin-top:16px"><svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
 <rect x="0" y="0" width="900" height="400" rx="10" fill="#0a1628"/>
