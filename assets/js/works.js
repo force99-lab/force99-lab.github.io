@@ -7660,6 +7660,12 @@ const WORKS = [
       desc:"2027郴州一模第15题三页式精讲：匀加速追及、等质量弹性碰撞交换速度、碰板反弹动量守恒与等比数列，配精细v-t图与受力分析。",
       icon:"💥", cover:"assets/img/board-double-block-baffle-cover.png", link:"solutions/board-double-block-baffle-threepage.html", date:"2026-12-13", tag:"力学"
     }
+,
+      {
+      type:"solve", title:"绳连双球槽中运动 · 动量与冲量",
+      desc:"2026 湖南邵阳二模压轴第15题：光滑桌面上绳连双球，用质心运动守恒求碰前位移、绳由松弛拉直的几何关系求冲量，再用沿槽动量守恒与动量定理求碰后速度，全程高考方法、无积分。",
+      icon:"🔗", cover:"assets/img/shaoyang-groove-two-balls-cover.png", link:"solutions/shaoyang-groove-two-balls-threepage.html", date:"2026-12-15", tag:"力学"
+    }
 ];
 
 
