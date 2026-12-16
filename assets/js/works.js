@@ -7666,6 +7666,12 @@ const WORKS = [
       desc:"2026 湖南邵阳二模压轴第15题：光滑桌面上绳连双球，用质心运动守恒求碰前位移、绳由松弛拉直的几何关系求冲量，再用沿槽动量守恒与动量定理求碰后速度，全程高考方法、无积分。",
       icon:"🔗", cover:"assets/img/shaoyang-groove-two-balls-cover.png", link:"solutions/shaoyang-groove-two-balls-threepage.html", date:"2026-12-15", tag:"力学"
     }
+,
+      {
+      type:"animation", title:"网课录屏工具 · 网页版",
+      desc:"纯前端网课录屏工具：浏览器直接录屏，可同时采集课件系统声与麦克风讲课声并混音、音量增益可调，支持分辨率帧率码率设置、暂停继续与一键下载，视频不离开本机。",
+      icon:"🎥", cover:"assets/img/online-class-recorder-cover.png", link:"animations/online-class-recorder.html", date:"2026-12-16", tag:"教学工具"
+    }
 ];
 
 
