@@ -7672,6 +7672,12 @@ const WORKS = [
       desc:"纯前端网课录屏工具：浏览器直接录屏，可同时采集课件系统声与麦克风讲课声并混音、音量增益可调，支持分辨率帧率码率设置、暂停继续与一键下载，视频不离开本机。",
       icon:"🎥", cover:"assets/img/online-class-recorder-cover.png", link:"animations/online-class-recorder.html", date:"2026-12-16", tag:"教学工具"
     }
+,
+      {
+      type:"solve", title:"双半环辐向磁场 · 电磁感应",
+      desc:"浙江镇海中学高三12月月考第17题：辐向磁场中金属半环的有效长度为弧长 πL/2，结合匀加速、动量定理与电荷量关系求两环速度、电荷量、焦耳热与最小间距，全程高考方法、无积分。",
+      icon:"🧲", cover:"assets/img/zhenhai-double-half-ring-cover.png", link:"solutions/zhenhai-double-half-ring-radial-field.html", date:"2026-12-23", tag:"电磁感应"
+    }
 ];
 
 
