@@ -7678,6 +7678,12 @@ const WORKS = [
       desc:"浙江镇海中学高三12月月考第17题：辐向磁场中金属半环的有效长度为弧长 πL/2，结合匀加速、动量定理与电荷量关系求两环速度、电荷量、焦耳热与最小间距，全程高考方法、无积分。",
       icon:"🧲", cover:"assets/img/zhenhai-double-half-ring-cover.png", link:"solutions/zhenhai-double-half-ring-radial-field.html", date:"2026-12-23", tag:"电磁感应"
     }
+,
+      {
+      type:"solve", title:"磁聚焦法测地磁场",
+      desc:"浙江镇海中学高三12月月考第18题：电子经电场偏转后进入螺线管磁场，用类平抛、洛伦兹力矢量合成与聚焦周期求荧光屏光斑线段长度及地磁场大小，含沿+x观察的矢量视角。",
+      icon:"🧭", cover:"assets/img/zhenhai-magnetic-focusing-cover.png", link:"solutions/zhenhai-magnetic-focusing-geomagnetism.html", date:"2026-12-23", tag:"磁场"
+    }
 ];
 
 
