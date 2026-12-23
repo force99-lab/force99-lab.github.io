@@ -7690,6 +7690,12 @@ const WORKS = [
       desc:"浙江镇海中学高三12月月考第16题：弹簧弹开双滑块后，甲在倾角30°斜面上贴半圆弧侧壁内侧滑行，结合动能定理、圆周临界与传送带共速条件求P点弹力、乙的速度与弹簧形变量范围；动画强调甲并非穿套在轨道上。",
       icon:"🎯", cover:"assets/img/zhenhai-spring-slope-arc-cover.png", link:"solutions/zhenhai-spring-slope-arc-conveyor.html", date:"2026-12-23", tag:"力学综合"
     }
+,
+      {
+      type:"solve", title:"水银柱封闭气体 · 等温变化与做功",
+      desc:"浙江镇海中学高三12月月考第15题：导热注射器吸入水银柱，用玻意耳定律求气柱长度、由热力学第一定律判断吸放热、再用活塞动能定理求拉力做功，答案 L₁=38cm、W=3.3J；末附老师参考的等温吸热量说明（高考不作要求）。",
+      icon:"🧪", cover:"assets/img/zhenhai-syringe-mercury-cover.png", link:"solutions/zhenhai-syringe-mercury-gas.html", date:"2026-12-23", tag:"热学"
+    }
 ];
 
 
