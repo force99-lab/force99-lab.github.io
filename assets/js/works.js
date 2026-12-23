@@ -7684,6 +7684,12 @@ const WORKS = [
       desc:"浙江镇海中学高三12月月考第18题：电子经电场偏转后进入螺线管磁场，用类平抛、洛伦兹力矢量合成与聚焦周期求荧光屏光斑线段长度及地磁场大小，含沿+x观察的矢量视角。",
       icon:"🧭", cover:"assets/img/zhenhai-magnetic-focusing-cover.png", link:"solutions/zhenhai-magnetic-focusing-geomagnetism.html", date:"2026-12-23", tag:"磁场"
     }
+,
+      {
+      type:"solve", title:"弹簧弹开 · 斜面圆弧与传送带",
+      desc:"浙江镇海中学高三12月月考第16题：弹簧弹开双滑块后，甲在倾角30°斜面上贴半圆弧侧壁内侧滑行，结合动能定理、圆周临界与传送带共速条件求P点弹力、乙的速度与弹簧形变量范围；动画强调甲并非穿套在轨道上。",
+      icon:"🎯", cover:"assets/img/zhenhai-spring-slope-arc-cover.png", link:"solutions/zhenhai-spring-slope-arc-conveyor.html", date:"2026-12-23", tag:"力学综合"
+    }
 ];
 
 
