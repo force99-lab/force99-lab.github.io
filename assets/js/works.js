@@ -7708,6 +7708,12 @@ const WORKS = [
       desc:"内层双星质量、周期与外层伴星共线追及：开普勒第三定律与相对角速度分析。",
       icon:"📐", cover:"assets/img/q6-binary-star-collinearity-cover.png", link:"solutions/q6-binary-star-collinearity.html", date:"2026-12-28", tag:"双星模型"
     }
+,
+      {
+      type:"solve", title:"第7题 · 传送带连接体与弹簧",
+      desc:"斜传送带驱动下的弹簧连接体：初态压缩、摩擦方向判定、功能关系与离地条件。",
+      icon:"📐", cover:"assets/img/q7-conveyor-spring-blocks-cover.png", link:"solutions/q7-conveyor-spring-blocks.html", date:"2026-12-28", tag:"传送带模型"
+    }
 ];
 
 
