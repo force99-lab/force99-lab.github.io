@@ -7702,6 +7702,12 @@ const WORKS = [
       desc:"线性阻力与侧向变力共同作用下的曲线运动：用分量冲量与切向冲量求 O 到相切点 P 的路程。",
       icon:"📐", cover:"assets/img/variable-force-curved-motion-cover.png", link:"solutions/variable-force-curved-motion.html", date:"2026-12-28", tag:"变力曲线运动"
     }
+,
+      {
+      type:"solve", title:"第6题 · 双星与三星共线",
+      desc:"内层双星质量、周期与外层伴星共线追及：开普勒第三定律与相对角速度分析。",
+      icon:"📐", cover:"assets/img/q6-binary-star-collinearity-cover.png", link:"solutions/q6-binary-star-collinearity.html", date:"2026-12-28", tag:"双星模型"
+    }
 ];
 
 
