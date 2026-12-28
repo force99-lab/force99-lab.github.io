@@ -7696,6 +7696,12 @@ const WORKS = [
       desc:"浙江镇海中学高三12月月考第15题：导热注射器吸入水银柱，用玻意耳定律求气柱长度、由热力学第一定律判断吸放热、再用活塞动能定理求拉力做功，答案 L₁=38cm、W=3.3J；末附老师参考的等温吸热量说明（高考不作要求）。",
       icon:"🧪", cover:"assets/img/zhenhai-syringe-mercury-cover.png", link:"solutions/zhenhai-syringe-mercury-gas.html", date:"2026-12-23", tag:"热学"
     }
+,
+      {
+      type:"solve", title:"变力作用下的曲线运动",
+      desc:"线性阻力与侧向变力共同作用下的曲线运动：用分量冲量与切向冲量求 O 到相切点 P 的路程。",
+      icon:"📐", cover:"assets/img/variable-force-curved-motion-cover.png", link:"solutions/variable-force-curved-motion.html", date:"2026-12-28", tag:"变力曲线运动"
+    }
 ];
 
 
