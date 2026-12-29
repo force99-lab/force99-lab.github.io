@@ -7714,6 +7714,12 @@ const WORKS = [
       desc:"斜传送带驱动下的弹簧连接体：初态压缩、摩擦方向判定、功能关系与离地条件。",
       icon:"📐", cover:"assets/img/q7-conveyor-spring-blocks-cover.png", link:"solutions/q7-conveyor-spring-blocks.html", date:"2026-12-28", tag:"传送带模型"
     }
+,
+      {
+      type:"animation", title:"向心力演示仪 · 3D 控制变量实验",
+      desc:"对照 J2130 实物建模的 3D 向心力演示仪：五级塔轮皮带传动，实时转速经 F=mω²r 与弹簧阻尼驱动蓝筒下移露出刻度；可探究 F 与 m、ω、r 的关系，支持点击钢球换挡、调速暂停与四视角观察。",
+      icon:"🎬", cover:"assets/img/centripetal-force-demo-cover.png", link:"animations/centripetal-force-demo.html", date:"2026-12-29", tag:"圆周运动"
+    }
 ];
 
 
